@@ -1,0 +1,30 @@
+name: Build Deep Pharma 2
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-x86-64
+
+      - name: Build EXE
+        run: |
+          x86_64-w64-mingw32-g++ -std=c++11 -O2 -static -static-libgcc -static-libstdc++ -mwindows src/main.cpp -o DeepPharma2.exe
+
+      - name: Save EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Deep-Pharma-2
+          path: DeepPharma2.exe
